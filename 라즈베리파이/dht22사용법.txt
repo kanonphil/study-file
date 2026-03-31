@@ -1,0 +1,44 @@
+온습도 센서 : dht22 사용법
+
+참고 블로그 : https://hyperhand.tistory.com/entry/%EB%9D%BC%EC%A6%88%EB%B2%A0%EB%A6%AC%ED%8C%8C%EC%9D%B4-dht22-%EC%98%A8%EC%8A%B5%EB%8F%84-%EC%84%BC%EC%84%9C
+
+
+# 필수 OS 패키지 설치
+$ apt update
+$ apt install python3-pip python3-dev python3-rpi.gpio libgpiod2
+
+1. Blinka (CircuitPython 하드웨어 레이어)
+$ python3 -m pip install adafruit-blinka
+
+# DHT 센서용 CircuitPython 라이브러리
+$ python3 -m pip install adafruit-circuitpython-dht
+
+2. 코드 작성
+import time
+import board
+import adafruit_dht
+
+# GPIO4를 사용 (DHT22)
+dhtDevice = adafruit_dht.DHT22(board.D4, use_pulseio=False)
+
+while True : 
+  try:
+      # 온도, 습도 읽기
+      temp_c = dhtDevice.temperature
+      humidity = dhtDevice.humidity
+      print(f"Temp: {temp_c:.1f} °C  Humidity: {humidity:.1f} %")
+
+  except RuntimeError as error:
+      print("읽기 오류:", error.args[0])
+
+  time.sleep(2)
+
+
+    print('failed to get reading. try again.')
+
+
+
+
+
+
+
